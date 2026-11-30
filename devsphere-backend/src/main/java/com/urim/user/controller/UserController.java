@@ -1,5 +1,6 @@
 package com.urim.user.controller;
 
+import com.urim.common.ErrorCode;
 import com.urim.common.Result;
 import com.urim.user.entity.SysUser;
 import com.urim.user.mapper.SysUserMapper;
@@ -8,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/v1/users")
 public class UserController {
 
     private final SysUserMapper userMapper;
@@ -19,12 +20,7 @@ public class UserController {
 
     @GetMapping
     public Result<List<SysUser>> list() {
-        List<SysUser> users = userMapper.selectList(null);
-
-        // 不向接口返回密码哈希
-        users.forEach(user -> user.setPassword(null));
-
-        return Result.success(users);
+        return Result.success(userMapper.selectList(null));
     }
 
     @GetMapping("/{id}")
@@ -32,11 +28,9 @@ public class UserController {
         SysUser user = userMapper.selectById(id);
 
         if (user == null) {
-            return Result.error("用户不存在");
+            return Result.error(ErrorCode.NOT_FOUND);
         }
 
-        user.setPassword(null);
         return Result.success(user);
     }
 }
-

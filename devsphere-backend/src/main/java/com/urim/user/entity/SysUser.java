@@ -1,6 +1,7 @@
 package com.urim.user.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ public class SysUser {
 
     private String username;
 
+    @JsonIgnore
     private String password;
 
     private String nickname;

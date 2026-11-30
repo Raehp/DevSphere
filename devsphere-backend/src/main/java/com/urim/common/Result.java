@@ -13,8 +13,8 @@ public class Result<T> {
 
     public static <T> Result<T> success(T data) {
         Result<T> result = new Result<>();
-        result.setCode(200);
-        result.setMessage("success");
+        result.setCode(ErrorCode.SUCCESS.getCode());
+        result.setMessage(ErrorCode.SUCCESS.getMessage());
         result.setData(data);
         return result;
     }
@@ -23,11 +23,16 @@ public class Result<T> {
         return success(null);
     }
 
-    public static <T> Result<T> error(String message) {
+    public static <T> Result<T> error(ErrorCode errorCode) {
         Result<T> result = new Result<>();
-        result.setCode(500);
+        result.setCode(errorCode.getCode());
+        result.setMessage(errorCode.getMessage());
+        return result;
+    }
+
+    public static <T> Result<T> error(ErrorCode errorCode, String message) {
+        Result<T> result = error(errorCode);
         result.setMessage(message);
         return result;
     }
 }
-
